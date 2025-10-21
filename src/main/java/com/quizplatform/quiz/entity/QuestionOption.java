@@ -5,6 +5,9 @@ import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
 import lombok.*;
 
+import java.util.ArrayList;
+import java.util.List;
+
 @Entity
 @Table(
         name = "question_options",
@@ -34,4 +37,11 @@ public class QuestionOption {
     @Builder.Default
     @Column(nullable = false)
     private Integer position = 0;
+
+    @OneToMany(
+            mappedBy = "selectedOptions",
+            cascade = CascadeType.ALL,
+            orphanRemoval = true
+    )
+    private List<AttemptAnswer> attemptAnswers = new ArrayList<>();
 }

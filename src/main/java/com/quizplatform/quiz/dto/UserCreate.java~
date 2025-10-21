@@ -1,0 +1,6 @@
+package com.quizplatform.quiz.dto;
+
+import com.quizplatform.quiz.entity.User;
+
+public record UserCreate(String name, String email, String password, User.Role role) {}
+

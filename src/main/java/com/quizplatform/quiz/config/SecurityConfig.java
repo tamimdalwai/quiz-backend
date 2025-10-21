@@ -38,7 +38,10 @@ public class SecurityConfig {
                 )
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/actuator/health", "/api/ping").permitAll()
-                        .requestMatchers("/api/auth/**").permitAll()
+                        .requestMatchers("/api/auth/login").permitAll()
+                        .requestMatchers("/api/auth/register").permitAll()
+                        .requestMatchers("/api/auth/departments").permitAll()
+
                         // Keep these open during development; restrict later when /api/auth is added
                         .requestMatchers(HttpMethod.GET, "/api/users").hasAnyRole("TEACHER","ADMIN")
                         .requestMatchers(HttpMethod.POST, "/api/users").permitAll()
@@ -47,13 +50,16 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.PUT, "/api/categories/**").hasAnyRole("TEACHER","ADMIN")
                         .requestMatchers(HttpMethod.DELETE, "/api/categories/**").hasRole("ADMIN")
                         .requestMatchers(HttpMethod.GET, "/api/quizzes/**").hasAnyRole("STUDENT","TEACHER","ADMIN")
+                        .requestMatchers(HttpMethod.GET,"/api/manage/quizzes/**").hasAnyRole("TEACHER","ADMIN")
                         .requestMatchers(HttpMethod.POST,"/api/manage/quizzes/**").hasAnyRole("TEACHER","ADMIN")
                         .requestMatchers(HttpMethod.PATCH,"/api/manage/quizzes/**").hasAnyRole("TEACHER","ADMIN")
-                        .requestMatchers(HttpMethod.DELETE, "/api/manage/quizzes/**").hasRole("ADMIN")
-                        .requestMatchers(org.springframework.http.HttpMethod.POST, "/api/attempts/start/**").hasRole("STUDENT")
-                        .requestMatchers(org.springframework.http.HttpMethod.POST, "/api/attempts/*/submit").hasRole("STUDENT")
-                        .requestMatchers(org.springframework.http.HttpMethod.GET,  "/api/attempts/*").hasAnyRole("STUDENT","TEACHER","ADMIN")
-
+                        .requestMatchers(HttpMethod.DELETE, "/api/manage/quizzes/**").hasAnyRole("TEACHER","ADMIN")
+                        .requestMatchers(HttpMethod.GET, "/api/leaderboard/**").hasAnyRole("TEACHER","ADMIN")
+                        .requestMatchers(HttpMethod.POST, "/api/attempts/start/**").hasRole("STUDENT")
+                        .requestMatchers(HttpMethod.POST, "/api/attempts/*/submit").hasRole("STUDENT")
+                        .requestMatchers(HttpMethod.GET, "/api//api/student/quizzes/**").hasRole("STUDENT")
+                        .requestMatchers(HttpMethod.GET,  "/api/attempts/*").hasAnyRole("STUDENT","TEACHER","ADMIN")
+                        .requestMatchers("/api/admin/**").hasRole("ADMIN")
 
                         .anyRequest().authenticated()
                 )

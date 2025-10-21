@@ -13,31 +13,41 @@ import org.springframework.data.jpa.domain.support.AuditingEntityListener;
 
 import java.time.LocalDateTime;
 
+@ToString
 @Entity
 @Table(name = "users", uniqueConstraints = @UniqueConstraint(columnNames = "email"))
-@Getter @Setter
-@NoArgsConstructor @AllArgsConstructor @Builder
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder
 @EntityListeners(AuditingEntityListener.class)
 public class User {
 
-    @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @NotBlank @Size(min = 2, max = 60)
+    @Size(min = 2, max = 60)
     @Column(nullable = false)
     private String name;
 
-    @NotBlank @Email
+    @Email
     @Column(nullable = false, unique = true, length = 190)
     private String email;
 
-    @NotBlank @Size(min = 8)
+    @NotBlank
+    @Size(min = 8)
     @Column(nullable = false)
     private String password;
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false, length = 20)
     private Role role;
+
+    @Lob
+    @Column(name = "image", columnDefinition = "LONGBLOB")
+    private byte[] profilePicture;
 
     @CreatedDate
     @Column(name = "created_at", updatable = false)
@@ -46,4 +56,11 @@ public class User {
     @LastModifiedDate
     @Column(name = "updated_at")
     private LocalDateTime updatedAt;
+
+    @Column(name = "student_class")
+    private String studentClass; // only for STUDENT, kept nullable [no validation at entity level]
+
+    @Size(max = 60)
+    @Column(name = "department")
+    private String department; // only for TEACHER, kept nullable [no validation at entity level]
 }

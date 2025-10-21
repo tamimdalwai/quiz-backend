@@ -1,0 +1,22 @@
+package com.quizplatform.quiz.config;
+
+import com.quizplatform.quiz.security.JwtTokenProvider;
+import org.springframework.boot.CommandLineRunner;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+
+import java.util.Collections;
+
+@Configuration
+public class DevTokenPrinter {
+
+    @Bean
+    CommandLineRunner printToken(JwtTokenProvider tokens) {
+        return args -> {
+            var auth = new UsernamePasswordAuthenticationToken("admin@quiz.com", null, Collections.emptyList());
+            String demo = tokens.generateToken(auth);
+            System.out.println("DEV JWT for testing (admin@quiz.com): Bearer " + demo);
+        };
+    }
+}

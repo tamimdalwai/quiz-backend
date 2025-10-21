@@ -14,8 +14,10 @@ import java.util.List;
 public class QuestionDTO {
     private Long id;
     private String text;
-    private String type; // SINGLE_CHOICE or MULTIPLE_CHOICE
+    private String type;
     private Integer marks;
     private Integer position;
     private List<OptionDTO> options;
+    private List<Integer> correctAnswerPositions;
+    private List<Integer> selectedAnswerPositions; // new
 }

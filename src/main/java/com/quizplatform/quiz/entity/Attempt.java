@@ -1,6 +1,7 @@
 // src/main/java/com/quizplatform/quiz/entity/Attempt.java
 package com.quizplatform.quiz.entity;
 
+import com.quizplatform.quiz.dto.attempt.Status;
 import jakarta.persistence.*;
 import lombok.*;
 import org.springframework.data.annotation.CreatedDate;
@@ -11,6 +12,7 @@ import java.time.LocalDateTime;
 import java.util.HashSet;
 import java.util.Set;
 
+@ToString
 @Entity
 @Table(
         name = "attempts",
@@ -27,8 +29,6 @@ import java.util.Set;
 @NoArgsConstructor @AllArgsConstructor @Builder
 @EntityListeners(AuditingEntityListener.class)
 public class Attempt {
-
-    public enum Status { IN_PROGRESS, SUBMITTED, GRADED }
 
     @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;

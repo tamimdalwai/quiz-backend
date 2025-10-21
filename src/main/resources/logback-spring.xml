@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration scan="true">
+
+    <!-- Spring property imports -->
+    <springProperty scope="context" name="APP_NAME" source="spring.application.name" defaultValue="quiz-platform"/>
+    <springProperty scope="context" name="LOG_PATH" source="LOG_PATH" defaultValue="logs"/>
+
+    <!-- ============================= -->
+    <!-- 🔧 Global Pattern Definitions -->
+    <!-- ============================= -->
+
+    <!-- Colorful console pattern -->
+    <property name="LOGPATTERN_CONSOLE"
+              value="%green(%d{HH:mm:ss.SSS}) %blue(%-5level) %red([%thread]) %yellow(%logger{15}) - %msg%n"/>
+
+    <!-- Standard file pattern with timestamps -->
+    <property name="LOGPATTERN_FILE"
+              value="%d{yyyy-MM-dd HH:mm:ss.SSS} %-5level [%thread] %logger{36} - %msg%n"/>
+
+    <!-- ============================= -->
+    <!-- 💻 Console Appender (DEV/STAGE) -->
+    <!-- ============================= -->
+    <appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder>
+            <pattern>${LOGPATTERN_CONSOLE}</pattern>
+        </encoder>
+    </appender>
+
+    <!-- ============================= -->
+    <!-- 📁 Rolling File Appender (COMMON) -->
+    <!-- ============================= -->
+    <appender name="ROLLING_FILE" class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <file>${LOG_PATH}/${APP_NAME}.log</file>
+        <rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+            <fileNamePattern>${LOG_PATH}/${APP_NAME}.%d{yyyy-MM-dd}.log.gz</fileNamePattern>
+            <maxHistory>30</maxHistory>
+        </rollingPolicy>
+        <encoder>
+            <pattern>${LOGPATTERN_FILE}</pattern>
+        </encoder>
+    </appender>
+
+    <!-- ============================= -->
+    <!-- 🚨 Dedicated Error Log File -->
+    <!-- ============================= -->
+    <appender name="ERROR_FILE" class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <file>${LOG_PATH}/${APP_NAME}-error.log</file>
+        <rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+            <fileNamePattern>${LOG_PATH}/${APP_NAME}-error.%d{yyyy-MM-dd}.log.gz</fileNamePattern>
+            <maxHistory>15</maxHistory>
+        </rollingPolicy>
+        <filter class="ch.qos.logback.classic.filter.LevelFilter">
+            <level>ERROR</level>
+            <onMatch>ACCEPT</onMatch>
+            <onMismatch>DENY</onMismatch>
+        </filter>
+        <encoder>
+            <pattern>${LOGPATTERN_FILE}</pattern>
+        </encoder>
+    </appender>
+
+    <!-- ============================= -->
+    <!-- 🧩 Profile-based Configurations -->
+    <!-- ============================= -->
+
+    <!-- ✅ Development Environment -->
+    <springProfile name="dev,local">
+        <root level="DEBUG">
+            <appender-ref ref="CONSOLE"/>
+            <appender-ref ref="ROLLING_FILE"/>
+            <appender-ref ref="ERROR_FILE"/>
+        </root>
+        <logger name="org.springframework" level="INFO"/>
+        <logger name="com.quizplatform.quiz" level="DEBUG"/>
+    </springProfile>
+
+    <!-- ✅ Production Environment -->
+    <springProfile name="prod">
+        <root level="INFO">
+            <appender-ref ref="ROLLING_FILE"/>
+            <appender-ref ref="ERROR_FILE"/>
+        </root>
+        <logger name="org.springframework" level="WARN"/>
+        <logger name="com.quizplatform.quiz" level="INFO"/>
+    </springProfile>
+
+    <!-- ✅ Default fallback -->
+    <root level="INFO">
+        <appender-ref ref="CONSOLE"/>
+    </root>
+
+</configuration>

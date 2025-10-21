@@ -15,6 +15,8 @@ public class QuizSummaryDTO {
     private String categoryName;
     private String createdByEmail;
     private boolean published;
+    private Integer durationMinutes;
+    private Integer totalMarks;
 }
 
 

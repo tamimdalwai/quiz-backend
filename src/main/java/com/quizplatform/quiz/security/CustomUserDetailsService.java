@@ -19,6 +19,7 @@ public class CustomUserDetailsService implements UserDetailsService {
         this.repo = repo;
     }
 
+
     @Override
     @Transactional(readOnly = true)
     public UserDetails loadUserByUsername(String email) throws UsernameNotFoundException {

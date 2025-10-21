@@ -4,7 +4,6 @@ import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
-
 import java.util.List;
 
 @Data
@@ -19,6 +18,7 @@ public class QuizDetailDTO {
     private String categoryName;
     private boolean published;
     private Integer durationMinutes;
-    private Integer totalMarks;
+    private Integer totalMarks;          // Editable by teacher
+    private Integer currentTotalMarks;   // Computed from questions
     private List<QuestionDTO> questions;
 }

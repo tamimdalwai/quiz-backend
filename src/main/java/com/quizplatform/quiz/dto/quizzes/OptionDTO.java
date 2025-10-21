@@ -12,6 +12,7 @@ import lombok.NoArgsConstructor;
 public class OptionDTO {
     private Long id;
     private String text;
-    // do NOT expose correctness to students
     private Integer position;
+    // Add correct flag for teacher view
+    private Boolean correct;
 }

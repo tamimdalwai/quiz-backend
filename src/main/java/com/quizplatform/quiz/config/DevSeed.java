@@ -2,6 +2,7 @@
 package com.quizplatform.quiz.config;
 
 import com.quizplatform.quiz.dto.Role;
+import com.quizplatform.quiz.dto.attempt.Status;
 import com.quizplatform.quiz.entity.*;
 import com.quizplatform.quiz.repository.*;
 import org.springframework.boot.CommandLineRunner;
@@ -99,7 +100,7 @@ public class DevSeed {
             var attempt = Attempt.builder()
                     .quiz(quiz)
                     .user(student)
-                    .status(Attempt.Status.IN_PROGRESS)
+                    .status(Status.IN_PROGRESS)
                     .build();
             attempt = attemptRepo.save(attempt);
 
@@ -115,7 +116,7 @@ public class DevSeed {
             answerRepo.save(a2);
 
             // Mark submit
-            attempt.setStatus(Attempt.Status.SUBMITTED);
+            attempt.setStatus(Status.SUBMITTED);
             attempt.setSubmittedAt(java.time.LocalDateTime.now());
             attemptRepo.save(attempt);
 
